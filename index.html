@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una pregunta para L ❤️</title>
+<style>
+  :root { --pink:#ff8fbd; --dark:#34243d; --cream:#fff4df; --red:#f45b78; }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; min-height:100vh; display:grid; place-items:center; overflow:hidden;
+    background-color:#f8c9dc;
+    background-image: linear-gradient(45deg,#f3b5cf 25%,transparent 25%),
+      linear-gradient(-45deg,#f3b5cf 25%,transparent 25%),
+      linear-gradient(45deg,transparent 75%,#f3b5cf 75%),
+      linear-gradient(-45deg,transparent 75%,#f3b5cf 75%);
+    background-size:32px 32px; background-position:0 0,0 16px,16px -16px,-16px 0;
+    color:var(--dark); font-family:"Courier New",monospace;
+  }
+  .card {
+    width:min(92vw,620px); padding:28px 20px 30px; text-align:center;
+    background:var(--cream); border:5px solid var(--dark);
+    box-shadow:9px 9px 0 #a94f7b; position:relative;
+  }
+  .decor { position:absolute; font-size:22px; color:#ef6f9d; pointer-events:none; }
+  .decor.d1 { top:13px; left:16px; }
+  .decor.d2 { top:18px; right:18px; }
+  .decor.d3 { bottom:15px; left:18px; }
+  .decor.d4 { bottom:14px; right:18px; }
+  .decor.d5 { top:48%; left:10px; font-size:17px; }
+  .decor.d6 { top:48%; right:10px; font-size:17px; }
+  .decor.d7 { top:92px; left:50%; transform:translateX(-50%); font-size:14px; }
+  .pixel-title { font-size:clamp(23px,5vw,34px); margin:4px 0 8px; text-shadow:3px 3px #ffc1d7; }
+  .subtitle { font-size:14px; margin:0 0 18px; }
+  .scene { display:flex; justify-content:center; align-items:end; gap:34px; margin:18px auto 22px; }
+  .person { display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .person span { font-size:12px; font-weight:bold; }
+  .sprite { width:96px; height:128px; position:relative; image-rendering:pixelated; }
+  .head { position:absolute; left:24px; top:15px; width:48px; height:48px; background:#8b4d32; box-shadow:
+    0 0 0 8px #35202a, -8px 8px 0 #35202a, 8px 8px 0 #35202a, 0 -8px 0 #35202a; }
+  .you .head { background:#925333; }
+  .her .head { background:#f1c7a7; }
+  .hair { position:absolute; left:16px; top:0; width:64px; height:35px; background:#241923;
+    box-shadow:-8px 8px #241923,8px 8px #241923,0 -8px #241923, -16px 20px #241923,16px 20px #241923; }
+  .her .hair { background:#5a3026; box-shadow:-8px 8px #5a3026,8px 8px #5a3026,0 -8px #5a3026,-16px 20px #5a3026,16px 20px #5a3026; }
+  .eyes { position:absolute; left:34px; top:37px; width:6px; height:6px; background:#241923; box-shadow:22px 0 #241923; }
+  .body { position:absolute; left:18px; top:70px; width:60px; height:43px; background:#4277a8; box-shadow:0 8px #263e68; }
+  .her .body { background:#d85f91; box-shadow:0 8px #963c68; }
+  .legs { position:absolute; left:25px; top:113px; width:18px; height:15px; background:#34243d; box-shadow:28px 0 #34243d; }
+  .arms { position:absolute; left:7px; top:76px; width:18px; height:10px; background:#925333; transform:rotate(18deg); }
+  .her .arms { background:#f1c7a7; left:71px; transform:rotate(-18deg); }
+  .you .arms { box-shadow:64px 0 #925333; }
+  .her .arms { box-shadow:-64px 0 #f1c7a7; }
+  .scene.hugging .you { animation: moveRight .75s ease-in-out forwards; }
+  .scene.hugging .her { animation: moveLeft .75s ease-in-out forwards; }
+  .scene.hugging .you .arms { animation: hugArmYou .75s ease-in-out forwards; transform-origin:right center; }
+  .scene.hugging .her .arms { animation: hugArmHer .75s ease-in-out forwards; transform-origin:left center; }
+  .scene.hugging::after {
+    content:"♥"; position:absolute; color:#ef477b; font-size:28px;
+    animation: heartPop 1s ease-out infinite; transform:translateY(-75px);
+  }
+  .scene { position:relative; }
+  @keyframes moveRight { to { transform:translateX(18px); } }
+  @keyframes moveLeft { to { transform:translateX(-18px); } }
+  @keyframes hugArmYou { to { transform:rotate(-28deg) translate(9px,-8px); } }
+  @keyframes hugArmHer { to { transform:rotate(28deg) translate(-9px,-8px); } }
+  @keyframes heartPop { 0% { opacity:0; scale:.5; } 40% { opacity:1; scale:1.2; } 100% { opacity:0; scale:1.5; transform:translateY(-115px); } }
+  .buttons { height:70px; position:relative; display:flex; justify-content:center; align-items:center; gap:20px; margin-top:8px; }
+  button {
+    font: bold 16px "Courier New",monospace; padding:12px 22px; border:3px solid var(--dark);
+    box-shadow:4px 4px 0 var(--dark); cursor:pointer; image-rendering:pixelated;
+  }
+  #yes { background:#8fe0a5; color:#173b2a; }
+  #no { background:#ff9ba9; color:#54202c; position:relative; }
+  button:active { transform:translate(2px,2px); box-shadow:2px 2px 0 var(--dark); }
+  #answer {
+    display:none; margin:22px auto 0; padding:22px 20px 18px; max-width:440px;
+    background:#fffaf0; border:2px solid #d8bd91; color:#59434a;
+    box-shadow:5px 6px 0 #e8b8c9; text-align:left; position:relative;
+    font-family:Georgia,serif; line-height:1.65; transform:rotate(-1deg);
+    animation: letterIn .65s cubic-bezier(.2,.8,.2,1) both;
+  }
+  #answer::before {
+    content:""; position:absolute; inset:8px; border:1px dashed #dfb9a9;
+    pointer-events:none;
+  }
+  #answer .letter-title { text-align:center; color:#c6537d; font-size:21px; font-weight:bold; margin:0 0 12px; }
+  #answer p { margin:9px 0; font-size:15px; }
+  #answer .signature { text-align:right; color:#c6537d; font-weight:bold; font-style:italic; }
+  #answer .heart { display:block; text-align:center; font-size:23px; color:#e45c86; margin-top:8px; }
+  @keyframes letterIn { from { opacity:0; transform:translateY(18px) rotate(2deg) scale(.94); } to { opacity:1; transform:translateY(0) rotate(-1deg) scale(1); } }
+  .tiny { margin-top:20px; font-size:10px; opacity:.7; }
+  @media(max-width:400px) { .scene{gap:16px}.sprite{transform:scale(.85);transform-origin:bottom}.card{padding:22px 12px} }
+</style>
+</head>
+<body>
+<main class="card">
+  <span class="decor d1">✦</span>
+  <span class="decor d2">♡</span>
+  <span class="decor d3">✿</span>
+  <span class="decor d4">✧</span>
+  <span class="decor d5">♡</span>
+  <span class="decor d6">✦</span>
+  <span class="decor d7">· ♡ ·</span>
+  <h1 class="pixel-title">¿Me amas?</h1>
+  <p class="subtitle">Tengo una preguntita muy importante...</p>
+
+  <div aria-hidden="true" style="color:#e96b98;letter-spacing:12px;font-size:17px;margin:0 0 8px;">♥ · ✦ · ♥ · ✦ · ♥</div>
+  <div class="scene" aria-label="Dos personajes pixel art">
+    <div class="person you">
+      <div class="sprite">
+        <div class="hair"></div><div class="head"></div><div class="eyes"></div>
+        <div class="body"></div><div class="arms"></div><div class="legs"></div>
+      </div>
+    </div>
+    <div class="person her">
+      <div class="sprite">
+        <div class="hair"></div><div class="head"></div><div class="eyes"></div>
+        <div class="body"></div><div class="arms"></div><div class="legs"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="buttons" id="buttonArea">
+    <button id="yes">SÍ ♥</button>
+    <button id="no">NO</button>
+  </div>
+
+  <div id="answer" role="status">
+    <div class="letter-title">Para Luisanny ♡</div>
+    <p>Si pudiera elegir un lugar bonito en el mundo, elegiría estar a tu lado. Gracias por cada sonrisa, cada momento y por hacer que hasta los días más normales tengan algo especial.</p>
+    <p>No sé cómo explicarlo perfectamente, pero me haces muy feliz. Me encanta tenerte en mi vida y espero seguir creando contigo muchos recuerdos bonitos.</p>
+    <p>Y por si todavía quedaba alguna duda… sí, te amo muchísimo. ♡</p>
+    <div class="signature">Con muchísimo cariño,<br>Dayron ♡</div>
+    <span class="heart">♥ ♥ ♥</span>
+  </div>
+  <div aria-hidden="true" style="margin-top:18px;color:#d65c8b;font-size:14px;letter-spacing:5px;">★ ♥ ★ ♥ ★</div>
+  <div aria-hidden="true" style="margin-top:8px;color:#e477a1;font-size:11px;letter-spacing:3px;">✧｡･ﾟﾟ･♡･ﾟﾟ･｡✧</div>
+  <div class="tiny">hecho con mucho cariño · press start ♡</div>
+</main>
+
+<script>
+  const noButton = document.getElementById('no');
+  const yesButton = document.getElementById('yes');
+  const area = document.getElementById('buttonArea');
+  const answer = document.getElementById('answer');
+
+  function dodge() {
+    const areaRect = area.getBoundingClientRect();
+    const btnRect = noButton.getBoundingClientRect();
+    const maxX = Math.max(0, areaRect.width - btnRect.width);
+    const maxY = 54;
+    const x = Math.random() * maxX - maxX / 2;
+    const y = (Math.random() * maxY) - maxY / 2;
+    noButton.style.position = 'absolute';
+    noButton.style.left = `calc(50% + ${x}px)`;
+    noButton.style.top = `calc(50% + ${y}px)`;
+  }
+  noButton.addEventListener('click', dodge);
+
+  yesButton.addEventListener('click', () => {
+    answer.style.display = 'block';
+    area.style.display = 'none';
+    document.querySelector('.subtitle').textContent = 'Sabía que elegirías bien. :D';
+    document.querySelector('.scene').classList.add('hugging');
+  });
+</script>
+</body>
+</html>
